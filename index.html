@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Systematic Reasoning Inc.</title>
+    <meta name="description" content="The reasoning layer for highly regulated industries. We build systems that help organizations maintain continuous alignment between regulatory requirements, policy commitments, code and operational reality.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Systematic Reasoning Inc.">
+    <meta property="og:description" content="The reasoning layer for highly regulated industries.">
+    <link rel="canonical" href="https://systematicreasoning.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0A0A0B;
+            --bg-card: #161616;
+            --bg-secondary: #111113;
+            --accent: #E07020;
+            --accent-light: #F28C38;
+            --accent-glow: rgba(224, 112, 32, 0.15);
+            --text-primary: #FFFFFF;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
+            --border: #27272A;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-secondary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        /* Ambient Background Effects */
+        .glow {
+            position: fixed;
+            width: 900px;
+            height: 900px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(80px);
+        }
+        .glow-top {
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
+            top: -450px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.5;
+        }
+        .glow-bottom {
+            background: radial-gradient(circle, rgba(255,255,255,0.02) 0%, transparent 65%);
+            bottom: -450px;
+            right: -200px;
+            opacity: 0.4;
+        }
+
+        /* Layout */
+        .wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wrapper.page-view {
+            justify-content: flex-start;
+            padding: 48px 24px;
+        }
+
+        /* View containers */
+        .view {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            animation: fadeUp 0.8s var(--ease-out) forwards;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .view.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .view.article-view {
+            max-width: 720px;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 48px;
+            text-decoration: none;
+        }
+        .brand:hover {
+            opacity: 0.9;
+        }
+        .logo-mark {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .logo-mark svg {
+            width: 24px;
+            height: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .company-name {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        /* Typography - Home */
+        h1 {
+            color: var(--text-primary);
+            font-size: clamp(2rem, 5vw, 2.6rem);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        h1 span {
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        /* Stack Diagram */
+        .stack-diagram {
+            width: 100%;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
+        }
+        .stack-diagram svg {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Contact with animated dot */
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            width: fit-content;
+        }
+        .contact-email:hover {
+            color: var(--accent);
+        }
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-light);
+            position: relative;
+        }
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border-radius: 50%;
+            border: 1px solid var(--accent);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: transform 0.3s var(--ease-out), opacity 0.3s;
+        }
+        .contact-email:hover .status-dot::after {
+            transform: scale(1);
+            opacity: 0.5;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            padding: 32px 24px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            background: linear-gradient(to bottom, transparent, var(--bg-dark));
+        }
+        .footer-container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-container.wide {
+            max-width: 720px;
+        }
+        .meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer links */
+        .footer-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        .footer-link {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .footer-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* Social links */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .social-link {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+        .social-link:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+        .social-link svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ==================== Article Styles ==================== */
+
+        /* Navigation */
+        .nav-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-decoration: none;
+            margin-bottom: 48px;
+            transition: color 0.2s ease;
+            cursor: pointer;
+        }
+        .nav-back:hover {
+            color: var(--text-primary);
+        }
+        .nav-back svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Paper Header */
+        .paper-header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+        .paper-meta {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .paper-title {
+            color: var(--text-primary);
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .paper-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+        .paper-note {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 20px;
+            margin-bottom: 0;
+        }
+
+        /* Article Typography */
+        .article-view h2 {
+            color: var(--text-primary);
+            font-size: 1.375rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-top: 56px;
+            margin-bottom: 24px;
+        }
+        .article-view h3 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 16px;
+        }
+        .article-view h4 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+
+        .article-view p {
+            margin-bottom: 20px;
+        }
+
+        /* Executive Summary Box */
+        .executive-summary {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 48px;
+        }
+        .executive-summary h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .executive-summary p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Lists */
+        .article-view ul, .article-view ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        .article-view li {
+            margin-bottom: 8px;
+        }
+        .article-view li::marker {
+            color: var(--text-muted);
+        }
+
+        /* Citations */
+        .citation {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            padding: 20px 24px;
+            margin: 24px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .citation p {
+            margin-bottom: 12px;
+        }
+        .citation p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 32px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        th {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-weight: 600;
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* Inline emphasis */
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Links */
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Horizontal rule */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 48px 0;
+        }
+
+        /* Section numbers */
+        .section-number {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Figure */
+        .figure {
+            margin: 40px 0;
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .figure svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .figure-caption {
+            margin-top: 16px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Appendix */
+        .appendix h2 {
+            color: var(--text-secondary);
+        }
+
+        /* Comparison table */
+        .comparison-table td:first-child {
+            color: var(--text-primary);
+            font-weight: 500;
+            min-width: 180px;
+        }
+
+        /* Decomposition example */
+        .decomposition-example {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        .decomposition-example h4 {
+            margin-top: 0;
+            color: var(--accent);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .decomposition-example ol {
+            margin-bottom: 0;
+        }
+
+        /* References */
+        .references {
+            font-size: 0.875rem;
+        }
+        .references p {
+            margin-bottom: 16px;
+            padding-left: 24px;
+            text-indent: -24px;
+        }
+
+        @media (max-width: 640px) {
+            .brand { margin-bottom: 40px; }
+            h1 { font-size: 1.75rem; }
+            .subtitle { font-size: 1rem; margin-bottom: 32px; }
+            .stack-diagram { margin-bottom: 32px; }
+            .wrapper.page-view { padding: 32px 20px; }
+            .paper-title { font-size: 1.5rem; }
+            .article-view h2 { font-size: 1.25rem; }
+            .executive-summary { padding: 24px; }
+            .table-wrapper { font-size: 0.8rem; }
+            th, td { padding: 10px 12px; }
+            .footer-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+            }
+            .footer-links {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-top"></div>
+    <div class="glow glow-bottom"></div>
+
+    <div class="wrapper" id="wrapper">
+        
+        <!-- ==================== HOME VIEW ==================== -->
+        <main class="view active" id="home-view">
+            <a href="/" class="brand" data-link>
+                <div class="logo-mark">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 6V4H9" stroke="#52525B" stroke-width="1.5" stroke-linecap="square"/>
+                        <path d="M5 18V20H9" stroke="#52525B" stroke-width="1.5" stroke-linecap="square"/>
+                        <path d="M19 6V4H15" stroke="#52525B" stroke-width="1.5" stroke-linecap="square"/>
+                        <path d="M19 18V20H15" stroke="#52525B" stroke-width="1.5" stroke-linecap="square"/>
+                        <rect x="4" y="9" width="1.5" height="6" fill="#27272A"/>
+                        <rect x="18.5" y="9" width="1.5" height="6" fill="#27272A"/>
+                        <rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="#E07020"/>
+                        <rect x="10.5" y="10.5" width="3" height="3" fill="#FFF" fill-opacity="0.9"/>
+                    </svg>
+                </div>
+                <span class="company-name">Systematic Reasoning</span>
+            </a>
+
+            <h1>The <span>reasoning layer</span> for highly regulated industries.</h1>
+            
+            <p class="subtitle">
+                We build systems that help organizations maintain continuous alignment between regulatory requirements, policy commitments, code and operational reality.
+            </p>
+
+            <div class="stack-diagram">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190">
+                    <rect x="0" y="0" width="520" height="70" rx="6" fill="rgba(224, 112, 32, 0.1)" stroke="#E07020" stroke-width="1"/>
+                    <rect x="12" y="12" width="3" height="46" rx="1.5" fill="#E07020"/>
+                    <text x="26" y="26" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="#E07020" letter-spacing="0.5">LAYER 5</text>
+                    <text x="26" y="42" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Compliance Reasoning</text>
+                    <text x="26" y="58" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#A1A1AA">Monitor · Understand · Verify · Align · Explain · Recommend</text>
+                    <rect x="420" y="23" width="85" height="24" rx="12" fill="#E07020"/>
+                    <text x="462" y="39" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="#FFFFFF" text-anchor="middle">ForgeIQX</text>
+                    <line x1="0" y1="90" x2="140" y2="90" stroke="#27272A" stroke-width="1" stroke-dasharray="3,3"/>
+                    <rect x="150" y="81" width="220" height="18" rx="9" fill="rgba(251, 191, 36, 0.08)" stroke="rgba(251, 191, 36, 0.2)" stroke-width="1"/>
+                    <text x="260" y="93" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8" font-weight="500" fill="#D97706" text-anchor="middle">↕ The Reasoning Gap</text>
+                    <line x1="380" y1="90" x2="520" y2="90" stroke="#27272A" stroke-width="1" stroke-dasharray="3,3"/>
+                    <rect x="0" y="110" width="520" height="70" rx="6" fill="#111113" stroke="#27272A" stroke-width="1"/>
+                    <rect x="12" y="122" width="3" height="46" rx="1.5" fill="#3F3F46"/>
+                    <text x="26" y="136" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="#52525B" letter-spacing="0.5">LAYERS 1–4</text>
+                    <text x="26" y="152" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#71717A">Workflow Automation</text>
+                    <text x="26" y="168" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#52525B">Map · Collect · Route · Report</text>
+                    <rect x="390" y="133" width="115" height="24" rx="4" fill="#1A1A1A" stroke="#27272A" stroke-width="1"/>
+                    <text x="447" y="149" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="9" fill="#52525B" text-anchor="middle">Existing Solutions</text>
+                </svg>
+            </div>
+
+            <a href="mailto:info@systematicreasoning.com" class="contact-email">
+                <span class="status-dot"></span>
+                <span>info@systematicreasoning.com</span>
+            </a>
+        </main>
+
+        <!-- ==================== ARCHITECTURE VIEW ==================== -->
+        <article class="view article-view" id="architecture-view">
+            <a class="nav-back" data-link href="/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to home
+            </a>
+
+            <header class="paper-header">
+                <div class="paper-meta">Architecture Document · December 2025</div>
+                <h1 class="paper-title">Neuro-Symbolic Architectures for Audit-Grade Compliance AI</h1>
+                <p class="paper-subtitle">How to Use LLMs Without Trusting Them</p>
+            </header>
+
+            <div class="executive-summary">
+                <h2>Executive Summary</h2>
+                <p>LLMs hallucinate 58-88% of the time on verifiable legal questions. RAG reduces this to 17-33%, but doesn't eliminate it.</p>
+                <p>The core problem isn't model capability—it's architecture. When you ask an LLM to assess compliance from retrieved documents, it must reason across hierarchy, exceptions, and evidence simultaneously. Errors compound. You can't tell which judgment was wrong.</p>
+                <p>The alternative: decompose complex questions into narrow sub-queries against explicit graph structures that encode regulatory hierarchy and organizational context. The LLM handles bounded interpretation at the leaves. Decomposition and composition stay deterministic and reviewable. This enables continuous re-evaluation as things change, proactive gap detection, and audit-grade traceability.</p>
+                <p>The paper draws on recent research—mathematical proofs of embedding capacity limits, empirical studies of hallucination in legal AI, and theoretical frameworks for why retrieval degrades at scale—to explain the architecture behind ForgeIQX, a continuous compliance platform for regulated environments.</p>
+                <p class="paper-note"><em>By "neuro-symbolic," we do not mean rule engines with learned embeddings. We mean deterministic symbolic structure with neural interpretation strictly bounded at the leaves.</em></p>
+            </div>
+
+            <h2><span class="section-number">1.</span> Why Probabilistic Systems Fail at Compliance</h2>
+
+            <h3>1.1 Hallucination as a Structural Problem</h3>
+            <p>Empirical studies demonstrate that hallucination in legal and compliance contexts is not an edge case—it's inherent to how LLMs generate text. These models predict what plausible output looks like, not what's actually true.</p>
+            
+            <div class="citation">
+                <p><em>Large Legal Fictions</em> (Dahl et al., 2024) reports hallucination rates of 58–88% when LLMs answer verifiable legal questions (ranging from ChatGPT 4 at 58% to Llama 2 at 88%), with incorrect descriptions of court holdings in at least 75% of evaluated cases.</p>
+            </div>
+            
+            <p>These errors persist even when models are prompted carefully and asked about well-defined factual matters.</p>
+            <p>The implication is not that LLMs are unusable, but that letting them generate answers freely is incompatible with audit-grade requirements. Incorrect answers cannot be tolerated or averaged away. The architectural question becomes: how do we constrain LLM involvement to tasks where some interpretation error is acceptable, while ensuring that compliance determinations rest on explicit, reviewable logic?</p>
+
+            <h3>1.2 RAG Doesn't Fix It</h3>
+            <p>Further work from Stanford RegLab (Magesh et al., 2024, "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools") identifies a structural failure mode termed <em>contra-factual bias</em>.</p>
+            <p>Key observations include:</p>
+            <ul>
+                <li>When a user presents an incorrect premise, LLM-based systems frequently reinforce the error rather than correct it</li>
+                <li>RAG-based legal AI tools hallucinate between 17% and 33% of the time, even with domain-specific retrieval</li>
+            </ul>
+            <p>Importantly, these failures occur even when relevant source material is retrieved. This indicates that retrieval alone does not enforce correct reasoning—when the LLM still has to figure out which rules apply and how, it gets things wrong.</p>
+            <p>In compliance settings, where user framing errors are common and consequences are asymmetric, this behavior represents a material risk. The failure mode is not retrieval quality but reasoning scope: an LLM asked to holistically assess compliance from retrieved documents must perform unbounded reasoning across hierarchy, exceptions, and evidence simultaneously. Errors in any dimension compound and become difficult to isolate.</p>
+
+            <h3>1.3 Embeddings Can't Encode Hierarchy</h3>
+            <p>Regulatory applicability is governed by hierarchy, scope, and exception precedence—not semantic similarity.</p>
+            <p>Research shows that embedding-based retrieval frequently fails to surface controlling clauses located outside semantically proximate text, and misses exception and precedence rules defined elsewhere in the regulatory structure.</p>
+            <p>Recent work establishes that these limitations are not implementation failures but fundamental architectural constraints:</p>
+            
+            <p><strong>Mathematical Capacity Limits.</strong> Weller et al. (Google DeepMind, 2025) prove that the number of top-k document subsets retrievable by any query is bounded by embedding dimensionality. This is not an empirical observation but a geometric constraint. Their results indicate that a 512-dimension model mathematically fails beyond approximately 500,000 documents, a 768-dimension model (common in production) fails beyond approximately 1.7 million documents, and a 1024-dimension model fails beyond approximately 4 million documents.</p>
+            
+            <p><strong>Positional Degradation.</strong> Liu et al. (Stanford, 2024) demonstrate that even when relevant information is retrieved, LLMs exhibit significant performance degradation—20-30% accuracy loss—when that information appears in the middle of long contexts rather than at the beginning or end. This "Lost in the Middle" phenomenon compounds retrieval limitations in multi-document compliance scenarios.</p>
+            
+            <p><strong>Empirical Precision Loss.</strong> Industry benchmarks (EyeLevel.ai, 2024) show retrieval precision degrading 10-12% per 100,000 documents in production RAG systems.</p>
+            
+            <p>These limitations are architectural rather than model-specific. Semantic similarity does not encode legal hierarchy, and retrieval alone cannot reconstruct it reliably. The question is not whether better embeddings will emerge, but whether semantic similarity is the right primitive for compliance reasoning. The evidence suggests it is not.</p>
+
+            <h3>1.4 Why Retrieval Breaks at Scale</h3>
+            <p>The term "semantic collapse" has emerged in ML literature to describe the loss of discriminative power in high-dimensional embedding spaces at scale.</p>
+            <p>Wyss (2025) formalizes this phenomenon via the <em>Semantic Characterization Theorem</em>, demonstrating that continuous embedding manifolds collapse into discrete semantic basins—a phase transition where the apparent continuous nature of vector spaces resolves into functionally discrete regions.</p>
+            <p>In retrieval contexts, semantic collapse manifests as compression of similarity scores (relevant and irrelevant documents converge toward identical cosine similarity), loss of discriminative boundaries between semantic clusters, and increasing retrieval noise as corpus size grows.</p>
+            <p>This theoretical framework explains why RAG systems that perform well at demonstration scale (thousands of documents) degrade at production scale (hundreds of thousands to millions). The collapse is not a failure of implementation but a geometric property of the embedding space itself.</p>
+            <p>For compliance systems, semantic collapse represents an architectural constraint: vector-based retrieval cannot reliably surface controlling clauses, exceptions, or hierarchical relationships at the scale required for enterprise regulatory corpora. This constraint motivates the shift from retrieval-centric architectures to graph-structured decomposition, where hierarchy and applicability are encoded explicitly rather than inferred from semantic proximity.</p>
+
+            <hr>
+
+            <h2><span class="section-number">2.</span> Separating Policy from Context</h2>
+
+            <h3>2.1 Two Graphs, Not One</h3>
+            <p>Recent research increasingly supports separating <strong>Policy Graphs</strong> (representations of regulatory obligations, prohibitions, permissions, scope, and exceptions) from <strong>Context Graphs</strong> (representations of real-world facts, systems, events, and evidence).</p>
+            <p>GraphCompliance (Xu et al., 2025) formalizes this approach and evaluates it empirically, finding a 4.1–7.2 percentage point F1 improvement over RAG and GraphRAG baselines on GDPR compliance tasks, along with improved interpretability through explicit reasoning paths produced by graph traversal.</p>
+            <p>The effectiveness of this separation lies in making reasoning failures observable. When policy logic and contextual facts are conflated, errors manifest as plausible narratives. When separated, errors surface as missing edges, violated constraints, or unresolved mappings—enabling deterministic review.</p>
+            <p>The separation enables a critical architectural property: complex compliance questions decompose into targeted sub-queries against explicit graph structures. Each sub-query receives enriched context from graph traversal, constraining the LLM to narrow interpretive tasks rather than open-ended reasoning. The decomposition and composition logic remains deterministic and reviewable; the LLM handles bounded semantic interpretation at the leaves.</p>
+
+            <div class="decomposition-example">
+                <h4>Example: Query Decomposition</h4>
+                <p>Consider a compliance question like "Does Certificate Authority X satisfy Baseline Requirement 4.9.1 given their current CPS?" In an LLM-centric architecture, the model receives retrieved documents and reasons holistically across scope, applicability, exceptions, evidence, and sufficiency simultaneously. In a graph-structured hybrid architecture, this decomposes into:</p>
+                <ol>
+                    <li>Is BR 4.9.1 applicable to CA X's certificate types? (graph traversal + bounded LLM interpretation)</li>
+                    <li>Does CA X's CPS make a representation regarding 4.9.1? (graph traversal + bounded LLM interpretation)</li>
+                    <li>Does the representation satisfy the requirement's conditions? (graph traversal + bounded LLM interpretation)</li>
+                    <li>Are there applicable exceptions? (deterministic graph query)</li>
+                    <li>Composition: assemble answers into compliance determination (deterministic logic)</li>
+                </ol>
+                <p>Each sub-query is narrow, context-rich, and independently verifiable. The LLM never performs unbounded compliance reasoning; it interprets well-scoped questions with relevant context already assembled.</p>
+            </div>
+
+            <h3>2.2 LLMs Fail at Rule Application</h3>
+            <p>LegalBench (Guha et al., NeurIPS 2023) evaluates LLM performance across 162 legal reasoning tasks. Results show that pure LLM systems systematically fail tasks requiring rule application, and that hierarchical statutory reasoning is a consistent failure mode.</p>
+            <p>These findings reinforce the conclusion that compliance reasoning requires explicit structural representations—not just LLM inference. The failure pattern is instructive: LLMs perform well on semantic tasks (does this text discuss topic X?) but poorly on structural tasks (does exception Y override requirement Z given condition W?). This asymmetry suggests an architectural division of labor: use LLMs for the former, explicit structures for the latter.</p>
+
+            <h3>2.3 Graphs Constrain the LLM</h3>
+            <p>Surveys and empirical studies in the semantic web and NLP literature converge on the conclusion that knowledge graphs mitigate hallucination by constraining the generation space, reusing validated facts without retraining, and improving consistency across repeated queries.</p>
+            <p>These benefits arise from structure, not from increased model capacity. Where embedding-based retrieval asks "what is semantically similar?", graph-based retrieval asks "what is structurally connected?"—a fundamentally different operation that preserves hierarchy, exceptions, and applicability logic.</p>
+            <p>But the deeper architectural benefit is query decomposition. A compliance determination that might require an LLM to reason across hierarchy, exceptions, and evidence simultaneously instead becomes a series of narrow, context-rich sub-queries: Does this exception apply? Does this evidence satisfy this control? Is this requirement in scope? Each query bounds the LLM's interpretive task. Errors localize to specific sub-queries rather than disappearing into holistic generation.</p>
+            <p>This localization property is essential for audit-grade systems. When a compliance determination is incorrect, auditors and operators need to identify <em>which specific judgment</em> was wrong. In LLM-centric architectures, errors diffuse across the generation process. In decomposed architectures, errors trace to specific sub-queries with specific context, enabling targeted review and correction.</p>
+
+            <hr>
+
+            <h2><span class="section-number">3.</span> Adapting Without Retraining</h2>
+
+            <h3>3.1 Freeze the Model, Update the Tools</h3>
+            <p>Recent research favors frozen-agent architectures, in which the LLM remains unchanged and adaptation occurs via updates to external tools and data structures.</p>
+            <p>AgentFly (2025) demonstrates that non-parametric approaches avoid high retraining costs, catastrophic forgetting, and latency between regulatory change and system correctness.</p>
+            <p>In regulated environments, the cost of retraining is not merely computational. Model updates introduce latency, reduce transparency, and complicate auditability. Tool- and graph-driven updates, by contrast, can be reviewed, versioned, and approved.</p>
+            <p>In this architecture, the LLM's role is bounded to semantic interpretation of well-structured queries, not compliance reasoning itself. The decomposition of complex questions into sub-queries, the traversal paths that enrich each query with context, and the composition of sub-answers into compliance determinations are all explicit, versioned, and reviewable. The LLM never sees an unbounded question like "is this organization compliant?" It sees targeted queries like "does paragraph 3.2.1 create an exception to requirement 4.1?" with the relevant text, hierarchy, and precedent already assembled.</p>
+            <p>This bounded role has important implications for system behavior:</p>
+            <ul>
+                <li><strong>Reproducibility:</strong> The same sub-query with the same context produces more consistent results than open-ended generation</li>
+                <li><strong>Debuggability:</strong> When outputs are wrong, operators can identify which sub-query failed and why</li>
+                <li><strong>Updatability:</strong> Changing how a requirement is interpreted means updating graph structure and traversal logic, not retraining the model</li>
+                <li><strong>Auditability:</strong> The reasoning path is the sequence of sub-queries and their composition, not an opaque generation process</li>
+            </ul>
+
+            <h3>3.2 Context Beats Fine-Tuning</h3>
+            <p>Work from Stanford, Berkeley, and industry partners shows that structured context and tool orchestration outperform fine-tuning for domain adaptation, and that context is more transparent, auditable, and reversible than parameter updates.</p>
+            <p>This approach supports deterministic review and controlled evolution, which fine-tuning does not.</p>
+            <p>The graph-structured approach represents an extreme form of context engineering: rather than fine-tuning the model to "know" compliance domains, the system assembles precisely the context needed for each interpretive sub-task. The model's general capabilities (language understanding, semantic comparison, text interpretation) are leveraged without modification; domain specificity lives entirely in the graph structure, traversal logic, and query decomposition.</p>
+
+            <hr>
+
+            <h2><span class="section-number">4.</span> Building the Knowledge Graph</h2>
+
+            <h3>4.1 LLMs Can't Build Ontologies</h3>
+            <p>Multiple studies demonstrate that LLMs fail to independently generate complete domain ontologies, infer inconsistent or contradictory relationships, and accumulate noise over time without validation. These limitations are consistent across legal, ESG, and regulatory domains.</p>
+
+            <h3>4.2 Start with the Schema</h3>
+            <p>Ontology-guided pipelines constrain entity and relation types, enable schema and rule validation, and reduce extraction cost after initial ontology definition. Empirical evaluations show that this approach materially improves reliability, repeatability, and long-term graph quality.</p>
+            <p>For compliance domains, ontology-guided extraction has a specific benefit: the ontology encodes the structure of the regulatory domain itself. Requirements have applicability conditions. Controls have effectiveness criteria. Evidence has validity periods. These relationships are not discovered through extraction; they are defined by the regulatory framework and encoded in the ontology. Extraction then becomes a matter of instantiation—identifying which specific requirements, controls, and evidence exist—rather than relationship discovery.</p>
+
+            <hr>
+
+            <h2><span class="section-number">5.</span> Reacting to Change</h2>
+
+            <h3>5.1 Change Is the Input</h3>
+            <p>In practice, compliance systems do not fail because users ask the wrong questions. They fail because the environment changes. Regulations are amended, interpretations evolve, systems are updated, controls drift, evidence expires, and operational practices diverge from documented intent.</p>
+            <p>ForgeIQX is architected around the assumption that change, not inquiry, is the primary input. Rather than waiting for a user to ask whether the system remains compliant, ForgeIQX continuously monitors for changes across policy sources, operational artifacts, and contextual signals that may affect compliance state.</p>
+            <p>This change-orientation aligns with the decomposition architecture: when a regulatory requirement changes, the system identifies which sub-queries are affected, re-executes them with updated context, and recomposes the compliance determination. The scope of re-evaluation is bounded by the graph structure, not open-ended.</p>
+
+            <h3>5.2 Automatic Re-evaluation</h3>
+            <p>When a change is detected, ForgeIQX triggers deterministic re-evaluation across the policy and context graphs. This re-evaluation does not seek to produce a narrative answer. Instead, it computes the impact surface of the change: which requirements are newly applicable or no longer applicable, which mappings are invalidated or weakened, which evidence artifacts are stale, missing, or contradictory, and which systems or controls are affected downstream.</p>
+            <p>This impact analysis is structural and repeatable. It does not depend on prompt phrasing or model variability. The graph traversal that identifies affected nodes is deterministic; only the interpretive sub-queries at the leaves involve LLM inference, and these are narrow, context-rich, and independently re-executable.</p>
+
+            <h3>5.3 Output Gaps, Not Verdicts</h3>
+            <p>The primary output of ForgeIQX is not a declaration of compliance, but a set of identified gaps and deltas. These gaps may include unmapped or partially mapped requirements, controls whose effectiveness assumptions no longer hold, evidence that no longer satisfies policy constraints, and divergences between documented procedures and observed practice.</p>
+            <p>By surfacing gaps rather than conclusions, the system supports proactive remediation and prevents compliance failures before they materialize in audits or incidents. This design choice intentionally prioritizes surfacing uncertainty and misalignment over producing authoritative answers.</p>
+            <p>The gap-oriented output reflects an epistemically honest position: the system identifies what it can determine structurally (this requirement exists, this mapping is missing, this evidence has expired) and bounds its interpretive claims to specific, reviewable sub-queries. It does not claim to "know" whether an organization is compliant; it identifies the specific questions that must be answered and surfaces where answers are missing, inconsistent, or outdated.</p>
+
+            <h3>5.4 Humans Make the Call</h3>
+            <p>Although ForgeIQX relies on deterministic decomposition and composition, it is not designed as an autonomous compliance authority.</p>
+            <p>Human operators retain decision authority over acceptance or rejection of mappings, updates to ontologies and schemas, interpretation of ambiguous regulatory language, and final compliance attestations.</p>
+            <p>ForgeIQX's role is to surface structured, reviewable discrepancies and to make the consequences of change explicit. This preserves accountability, supports audit defensibility, and aligns with how regulated organizations actually operate.</p>
+            <p>The decomposition architecture supports human review at multiple levels: operators can review individual sub-query interpretations, mapping decisions, evidence assessments, or the overall composition logic. Each level has explicit inputs and outputs. This granularity is not available in systems where compliance determinations emerge from holistic LLM generation.</p>
+
+            <h3>5.5 Versioned State Over Time</h3>
+            <p>Compliance systems must reason across time, not just across documents. The question is not only "are we compliant now?" but "when did alignment exist, when did it degrade, how long did gaps persist, and what was the interpretation when decisions were made?"</p>
+            <p>Research on systems such as MemGPT reframes memory as a managed resource and a prerequisite for longitudinal reasoning. In compliance contexts, this translates to versioned graphs and historical state tracking as essential architectural components.</p>
+            <p>ForgeIQX maintains temporal state across five elements: <strong>Requirements</strong> (external obligations that evolve over time), <strong>Representations</strong> (organizational commitments that change with policy updates), <strong>Practices</strong> (operational reality as reflected in evidence), <strong>Change</strong> (the events that trigger re-evaluation), and <strong>Time</strong> (the dimension that audits compress and drift exploits). By tracking alignment across these elements over time, the system produces audit-grade records showing not just current posture, but how posture evolved and when decisions were made.</p>
+            <p>The temporal dimension interacts with decomposition: when auditors ask "what was our compliance posture on date X?", the system can reconstruct the graph state at that point, re-execute the decomposed queries against historical context, and produce a point-in-time assessment with full traceability. This reconstruction is possible because the decomposition and composition logic is explicit and versioned, not embedded in model weights.</p>
+
+            <hr>
+
+            <h2><span class="section-number">6.</span> Evidence Summary</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Finding</th>
+                            <th>Representative Evidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>High hallucination rates in legal QA</td>
+                            <td>Stanford RegLab (Dahl et al., 2024): 58-88%</td>
+                        </tr>
+                        <tr>
+                            <td>RAG does not eliminate hallucination</td>
+                            <td>Stanford RegLab (Magesh et al., 2024): 17-33%</td>
+                        </tr>
+                        <tr>
+                            <td>Contra-factual bias persists under RAG</td>
+                            <td>Stanford RegLab (Magesh et al., 2024)</td>
+                        </tr>
+                        <tr>
+                            <td>Embedding capacity has mathematical limits</td>
+                            <td>Google DeepMind (Weller et al., 2025)</td>
+                        </tr>
+                        <tr>
+                            <td>Positional degradation in long contexts</td>
+                            <td>Stanford (Liu et al., 2024): 20-30% accuracy loss</td>
+                        </tr>
+                        <tr>
+                            <td>Semantic collapse formalizable</td>
+                            <td>Wyss (2025): Semantic Characterization Theorem</td>
+                        </tr>
+                        <tr>
+                            <td>Dual-graph improves compliance accuracy</td>
+                            <td>GraphCompliance (Xu et al., 2025): 4-7% F1 improvement</td>
+                        </tr>
+                        <tr>
+                            <td>Tool updates outperform fine-tuning</td>
+                            <td>AgentFly (2025)</td>
+                        </tr>
+                        <tr>
+                            <td>Ontologies required for decision-grade KGs</td>
+                            <td>Multiple studies (2024-2025)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Detailed quantitative results are available in the cited studies and are summarized here to emphasize architectural implications rather than benchmark competition.</p>
+
+            <hr>
+
+            <h2><span class="section-number">7.</span> Conclusion</h2>
+
+            <p>LLMs will keep getting better at semantic understanding, retrieval, and tool use. That will help with interpretation, extraction, and explanation.</p>
+            <p>But the architectural requirements don't go away as models improve. Deterministic decomposition, explicit hierarchy handling, temporal versioning, replayable decisions, human accountability—these matter more when outputs are confident, not less. A wrong answer you trust is worse than a wrong answer you check.</p>
+            <p>Even if future models internalize regulatory structure, you still need to externalize it for auditability, replay, and accountability. The separation of semantic interpretation from deterministic structure will remain necessary for audit-grade systems.</p>
+            <p>The research doesn't support LLM-centric architectures for audit-grade compliance.</p>
+            <p>It supports architectures that:</p>
+            <ul>
+                <li>Encode rules, applicability, and query decomposition deterministically, constraining LLM interpretation to bounded sub-queries</li>
+                <li>Separate law from facts in explicit graph structures</li>
+                <li>Constrain LLMs to narrow, context-enriched interpretive tasks rather than holistic reasoning</li>
+                <li>Localize errors to specific sub-queries with specific context, enabling targeted review</li>
+                <li>Support temporal reasoning and change management through versioned state</li>
+            </ul>
+            <p>Taken together, these findings indicate that graph-structured hybrid architectures—with deterministic decomposition, bounded neural interpretation, and explicit composition logic—represent the emerging baseline for compliance AI in regulated environments.</p>
+
+            <hr>
+
+            <h2>References</h2>
+            <div class="references">
+                <p>Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E. (2024). Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models. <em>Journal of Legal Analysis</em>, 16(1), 64-93. <a href="https://doi.org/10.1093/jla/laae003" target="_blank" rel="noopener">https://doi.org/10.1093/jla/laae003</a></p>
+                <p>EyeLevel.ai. (2024). Do Vector Databases Lose Accuracy at Scale? <a href="https://www.eyelevel.ai/post/do-vector-databases-lose-accuracy-at-scale" target="_blank" rel="noopener">https://www.eyelevel.ai/post/do-vector-databases-lose-accuracy-at-scale</a></p>
+                <p>Guha, N., et al. (2023). LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models. <em>NeurIPS 2023</em>.</p>
+                <p>Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the Middle: How Language Models Use Long Contexts. <em>Transactions of the Association for Computational Linguistics</em>, 12, 157-173. arXiv:2307.03172</p>
+                <p>Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., & Ho, D. E. (2024). Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools. arXiv:2405.20362</p>
+                <p>Weller, O., Boratko, M., Naim, I., & Lee, J. (2025). On the Theoretical Limitations of Embedding-Based Retrieval. <em>Google DeepMind</em>. arXiv:2508.21038</p>
+                <p>Wyss, C. M. (2025). How to Tame Your LLM: Semantic Collapse in Continuous Systems. arXiv:2512.05162</p>
+                <p>Xu, et al. (2025). GraphCompliance: GDPR Compliance Checking with Dual Knowledge Graphs.</p>
+            </div>
+
+            <hr>
+
+            <div class="appendix">
+                <h2>Appendix A: How This Differs from RAG</h2>
+                <p>The following comparison clarifies architectural distinctions between common classes of AI systems used for compliance and governance. It is not intended as a product comparison, but as a structural taxonomy grounded in the research discussed in this paper.</p>
+
+                <div class="figure">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#A1A1AA"/>
+                            </marker>
+                        </defs>
+                        
+                        <rect width="920" height="600" fill="#161616"/>
+                        
+                        <text x="460" y="32" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Architectural Comparison of Compliance AI Approaches</text>
+                        
+                        <line x1="320" y1="50" x2="320" y2="560" stroke="#27272A" stroke-width="1" stroke-dasharray="4,4"/>
+                        
+                        <text x="160" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#A1A1AA" text-anchor="middle">(a) LLM-Centric Retrieval</text>
+                        <text x="160" y="86" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#52525B" text-anchor="middle">Query-driven, unbounded reasoning</text>
+                        
+                        <text x="620" y="70" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#A1A1AA" text-anchor="middle">(b) Graph-Structured Hybrid</text>
+                        <text x="620" y="86" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#52525B" text-anchor="middle">Change-driven, bounded interpretation</text>
+                        
+                        <!-- Left side -->
+                        <rect x="85" y="110" width="150" height="36" rx="4" fill="#111113" stroke="#27272A" stroke-width="1"/>
+                        <text x="160" y="133" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#A1A1AA" text-anchor="middle">User Query</text>
+                        
+                        <line x1="160" y1="146" x2="160" y2="170" stroke="#A1A1AA" stroke-width="1" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="85" y="175" width="150" height="36" rx="4" fill="#111113" stroke="#27272A" stroke-width="1"/>
+                        <text x="160" y="198" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#A1A1AA" text-anchor="middle">Semantic Retrieval</text>
+                        
+                        <line x1="160" y1="211" x2="160" y2="235" stroke="#A1A1AA" stroke-width="1" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="70" y="240" width="180" height="50" rx="4" fill="rgba(224, 112, 32, 0.1)" stroke="#E07020" stroke-width="1"/>
+                        <text x="160" y="262" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Large Language Model</text>
+                        <text x="160" y="278" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#52525B" text-anchor="middle">(unbounded reasoning)</text>
+                        
+                        <line x1="160" y1="290" x2="160" y2="314" stroke="#A1A1AA" stroke-width="1" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="70" y="319" width="180" height="36" rx="4" fill="#111113" stroke="#27272A" stroke-width="1"/>
+                        <text x="160" y="342" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#A1A1AA" text-anchor="middle">Natural Language Response</text>
+                        
+                        <text x="160" y="380" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#52525B" text-anchor="middle">Failure: confident but incorrect;</text>
+                        <text x="160" y="393" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#52525B" text-anchor="middle">errors diffuse across generation</text>
+                        
+                        <text x="40" y="435" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#A1A1AA">• Trigger: User query</text>
+                        <text x="40" y="452" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#A1A1AA">• Output: Narrative answers</text>
+                        <text x="40" y="469" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#A1A1AA">• Adaptation: Retraining</text>
+                        <text x="40" y="486" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#A1A1AA">• Audit: Narrative justification</text>
+                        <text x="40" y="503" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#A1A1AA">• Error isolation: Difficult</text>
+                        
+                        <!-- Right side -->
+                        <rect x="545" y="105" width="150" height="42" rx="4" fill="rgba(224, 112, 32, 0.1)" stroke="#E07020" stroke-width="1"/>
+                        <text x="620" y="123" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">Change Detected</text>
+                        <text x="620" y="138" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">policy · environment · evidence</text>
+                        
+                        <path d="M 570 147 Q 520 165 490 185" stroke="#A1A1AA" stroke-width="1" fill="none" marker-end="url(#arrowhead)"/>
+                        <path d="M 670 147 Q 720 165 750 185" stroke="#A1A1AA" stroke-width="1" fill="none" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="400" y="190" width="115" height="55" rx="4" fill="#111113" stroke="#27272A" stroke-width="1"/>
+                        <text x="457" y="212" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle">Policy Graph</text>
+                        <text x="457" y="226" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">requirements</text>
+                        <text x="457" y="238" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">hierarchy · scope</text>
+                        
+                        <rect x="725" y="190" width="115" height="55" rx="4" fill="#111113" stroke="#27272A" stroke-width="1"/>
+                        <text x="782" y="212" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle">Context Graph</text>
+                        <text x="782" y="226" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">facts · systems</text>
+                        <text x="782" y="238" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">evidence</text>
+                        
+                        <path d="M 490 245 Q 540 270 565 280" stroke="#A1A1AA" stroke-width="1" fill="none" marker-end="url(#arrowhead)"/>
+                        <path d="M 750 245 Q 700 270 677 280" stroke="#A1A1AA" stroke-width="1" fill="none" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="530" y="275" width="180" height="55" rx="4" fill="rgba(224, 112, 32, 0.1)" stroke="#E07020" stroke-width="1"/>
+                        <text x="620" y="293" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">Decomposition</text>
+                        <text x="620" y="308" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">targeted sub-queries</text>
+                        <text x="620" y="321" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">bounded LLM interpretation</text>
+                        
+                        <line x1="620" y1="330" x2="620" y2="350" stroke="#A1A1AA" stroke-width="1" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="545" y="355" width="150" height="36" rx="4" fill="#111113" stroke="#27272A" stroke-width="1"/>
+                        <text x="620" y="373" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle">Deterministic Composition</text>
+                        <text x="620" y="386" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">explicit, reviewable logic</text>
+                        
+                        <line x1="620" y1="391" x2="620" y2="410" stroke="#A1A1AA" stroke-width="1" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="530" y="415" width="180" height="36" rx="4" fill="#111113" stroke="#27272A" stroke-width="1"/>
+                        <text x="620" y="433" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle">Gaps · Deltas · Violations</text>
+                        <text x="620" y="446" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">(versioned, traceable)</text>
+                        
+                        <line x1="620" y1="451" x2="620" y2="470" stroke="#A1A1AA" stroke-width="1" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="515" y="475" width="210" height="42" rx="4" fill="#111113" stroke="#A1A1AA" stroke-width="1"/>
+                        <text x="620" y="493" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">Human Review &amp; Decision</text>
+                        <text x="620" y="508" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#52525B" text-anchor="middle">accept · reject · update · attest</text>
+                        
+                        <path d="M 515 496 Q 370 450 400 320 Q 410 270 430 245" stroke="#A1A1AA" stroke-width="1" fill="none" marker-end="url(#arrowhead)"/>
+                        <path d="M 725 496 Q 870 450 840 320 Q 830 270 810 245" stroke="#A1A1AA" stroke-width="1" fill="none" marker-end="url(#arrowhead)"/>
+                        
+                        <text x="365" y="365" font-family="Inter, system-ui, sans-serif" font-size="7" fill="#52525B" text-anchor="middle">mapping</text>
+                        <text x="365" y="375" font-family="Inter, system-ui, sans-serif" font-size="7" fill="#52525B" text-anchor="middle">updates</text>
+                        
+                        <text x="875" y="365" font-family="Inter, system-ui, sans-serif" font-size="7" fill="#52525B" text-anchor="middle">evidence</text>
+                        <text x="875" y="375" font-family="Inter, system-ui, sans-serif" font-size="7" fill="#52525B" text-anchor="middle">updates</text>
+                        
+                        <text x="620" y="540" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#52525B" text-anchor="middle">Failure: errors localize to specific sub-queries;</text>
+                        <text x="620" y="553" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#52525B" text-anchor="middle">composition logic is reviewable</text>
+                    </svg>
+                    <p class="figure-caption">Figure 1: (a) LLM-centric retrieval architectures follow a linear, query-driven flow. (b) Graph-structured hybrid architectures implement a continuous, change-driven cycle with human review.</p>
+                </div>
+
+                <div class="table-wrapper comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>LLM-Centric Retrieval</th>
+                                <th>Graph-Structured Hybrid</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Where reasoning happens</td>
+                                <td>Inside the language model (unbounded)</td>
+                                <td>Deterministic decomposition with bounded LLM interpretation</td>
+                            </tr>
+                            <tr>
+                                <td>What the LLM does</td>
+                                <td>Generate answers and summaries</td>
+                                <td>Interpret narrow, context-enriched sub-queries</td>
+                            </tr>
+                            <tr>
+                                <td>Query structure</td>
+                                <td>Open-ended questions with retrieved context</td>
+                                <td>Decomposed sub-queries with assembled context</td>
+                            </tr>
+                            <tr>
+                                <td>What triggers the system</td>
+                                <td>User asks a question</td>
+                                <td>Change detected in policy, environment, or evidence</td>
+                            </tr>
+                            <tr>
+                                <td>Hierarchy and exceptions</td>
+                                <td>Implicit, inferred by the LLM</td>
+                                <td>Explicitly encoded in graph structure</td>
+                            </tr>
+                            <tr>
+                                <td>When something's wrong</td>
+                                <td>Hard to find; errors diffuse across generation</td>
+                                <td>Trace to specific sub-query with specific context</td>
+                            </tr>
+                            <tr>
+                                <td>Adapting to change</td>
+                                <td>Re-index or retrain</td>
+                                <td>Update graph, ontology, and mappings</td>
+                            </tr>
+                            <tr>
+                                <td>What you get out</td>
+                                <td>Natural-language responses</td>
+                                <td>Identified gaps, deltas, and impacts</td>
+                            </tr>
+                            <tr>
+                                <td>Audit story</td>
+                                <td>Narrative justification</td>
+                                <td>Traceable decomposition and composition</td>
+                            </tr>
+                            <tr>
+                                <td>Point-in-time reconstruction</td>
+                                <td>Not supported</td>
+                                <td>Replay queries against historical graph state</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Appendix B: A Concrete Example</h2>
+                <p>To illustrate the architectural difference, consider the compliance question:</p>
+                <p><strong>"Does Organization X satisfy PCI-DSS Requirement 8.3.1 regarding multi-factor authentication?"</strong></p>
+
+                <h4>LLM-Centric Approach</h4>
+                <ol>
+                    <li>Retrieve documents mentioning "PCI-DSS," "8.3.1," "multi-factor authentication," and "Organization X"</li>
+                    <li>Assemble retrieved chunks into context</li>
+                    <li>Prompt LLM: "Based on the following documents, determine whether Organization X satisfies PCI-DSS Requirement 8.3.1…"</li>
+                    <li>LLM generates holistic response</li>
+                </ol>
+                <p><strong>Failure modes:</strong> LLM may miss exceptions, misinterpret scope, conflate requirements, or produce confident incorrect answers. Errors are difficult to isolate.</p>
+
+                <h4>Graph-Structured Hybrid Approach</h4>
+                <p><strong>Decomposition (deterministic):</strong></p>
+                <ol>
+                    <li>Retrieve PCI-DSS 8.3.1 from policy graph with full hierarchy and applicable exceptions</li>
+                    <li>Identify Organization X's systems in scope for 8.3.1 from context graph</li>
+                    <li>For each in-scope system, identify mapped controls and evidence</li>
+                </ol>
+                <p><strong>Sub-queries (bounded LLM interpretation):</strong></p>
+                <ul>
+                    <li>Q1: "Does the following system description indicate administrative access capability?" [system description + schema context]</li>
+                    <li>Q2: "Does the following control documentation describe multi-factor authentication?" [control doc + requirement text]</li>
+                    <li>Q3: "Does the following evidence demonstrate MFA implementation?" [evidence artifact + control specification]</li>
+                </ul>
+                <p><strong>Composition (deterministic):</strong></p>
+                <ul>
+                    <li>If all in-scope systems have mapped controls with valid evidence → requirement satisfied</li>
+                    <li>If any system lacks mapping → gap identified with specific system</li>
+                    <li>If any evidence is expired or insufficient → gap identified with specific evidence</li>
+                </ul>
+                <p><strong>Failure modes:</strong> If Q2 is answered incorrectly, the error traces to that specific sub-query with that specific control documentation. Review and correction are targeted.</p>
+            </div>
+
+        </article>
+    </div>
+
+    <footer>
+        <div class="footer-container" id="footer-container">
+            <div class="meta">
+                <span>© 2026 Systematic Reasoning Inc.</span>
+            </div>
+            <div class="footer-links">
+                <a href="/architecture" class="footer-link" data-link>Architecture</a>
+            </div>
+            <div class="social-links">
+                <a href="https://x.com/SysReasoning" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/company/systematic-reasoning" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple hash-based client-side router
+        const routes = {
+            '': 'home-view',
+            '#/': 'home-view',
+            '#/architecture': 'architecture-view'
+        };
+
+        function navigate(hash) {
+            window.location.hash = hash;
+        }
+
+        function updateView() {
+            const hash = window.location.hash || '';
+            const viewId = routes[hash] || routes[''];
+            const wrapper = document.getElementById('wrapper');
+            const footerContainer = document.getElementById('footer-container');
+            
+            // Hide all views
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+                // Reset animation
+                view.style.animation = 'none';
+                view.offsetHeight; // Trigger reflow
+                view.style.animation = null;
+            });
+            
+            // Show target view
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.classList.add('active');
+            }
+            
+            // Update wrapper class for layout
+            if (viewId === 'architecture-view') {
+                wrapper.classList.add('page-view');
+                footerContainer.classList.add('wide');
+            } else {
+                wrapper.classList.remove('page-view');
+                footerContainer.classList.remove('wide');
+            }
+            
+            // Update page title
+            if (hash === '#/architecture') {
+                document.title = 'Neuro-Symbolic Architectures for Audit-Grade Compliance AI | Systematic Reasoning Inc.';
+            } else {
+                document.title = 'Systematic Reasoning Inc.';
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Handle clicks on internal links
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('[data-link]');
+            if (link) {
+                e.preventDefault();
+                const href = link.getAttribute('href');
+                // Convert path to hash
+                const hash = href === '/' ? '#/' : '#' + href;
+                navigate(hash);
+            }
+        });
+
+        // Handle hash changes
+        window.addEventListener('hashchange', updateView);
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', updateView);
+    </script>
+</body>
+</html>
