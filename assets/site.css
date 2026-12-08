@@ -2116,3 +2116,19 @@ footer nav {
 .rep2 .cap {
   margin: 10px 0 0;
 }
+
+/* ===== Proof ===== */
+.proof {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.proof a {
+  color: var(--text);
+  border-bottom: 1px solid var(--accent);
+}
+.end .from {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
